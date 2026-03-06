@@ -6,9 +6,9 @@ import { Panel } from '../ui/Panel'
 // Shared 3D wrapper keeps lighting and controls consistent across the app.
 export function SceneShell({ children, fallback }: { children: ReactNode; fallback?: ReactNode }) {
   return (
-    <Panel className="h-[320px] p-0 md:h-[380px]">
+    <Panel className="h-[320px] p-0 md:h-[380px]" contentClassName="h-full">
       <Suspense fallback={fallback ?? <div className="flex h-full items-center justify-center text-slate-400">Loading scene...</div>}>
-        <Canvas camera={{ position: [0, 6, 10], fov: 48 }}>
+        <Canvas className="h-full w-full" camera={{ position: [0, 6, 10], fov: 48 }}>
           <color attach="background" args={['#050816']} />
           <ambientLight intensity={0.7} />
           <directionalLight position={[6, 10, 4]} intensity={1.2} color="#7dd3fc" />

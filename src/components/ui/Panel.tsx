@@ -4,9 +4,10 @@ import clsx from 'clsx'
 type PanelProps = {
   children: ReactNode
   className?: string
+  contentClassName?: string
 }
 
-export function Panel({ children, className }: PanelProps) {
+export function Panel({ children, className, contentClassName }: PanelProps) {
   return (
     <div
       className={clsx(
@@ -15,7 +16,7 @@ export function Panel({ children, className }: PanelProps) {
         className,
       )}
     >
-      <div className="relative z-10">{children}</div>
+      <div className={clsx('relative z-10', contentClassName)}>{children}</div>
     </div>
   )
 }
